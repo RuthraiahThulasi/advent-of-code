@@ -1,0 +1,48 @@
+# AOC 2026 Day 1
+
+## Section A
+
+```elixir
+
+{:ok, input} = File.read("/AOC_2026/day1/input1.txt")
+
+freq =
+  input 
+  |> String.split("\n")
+  |> Enum.map(&String.to_integer(&1))
+  |> Enum.map(&IO.inspect(&1, charlists: :as_charlists))
+  |> Enum.frequencies()
+  |> IO.inspect(charlists: :as_charlists)
+  |> Enum.group_by(fn {_a, b} -> b end)
+  |> Enum.to_list()
+  |> Enum.reverse()
+  |> Enum.take(3)
+  |> Enum.map(fn {_count, list} ->
+    list |> Enum.map(fn {value, _fre} -> value end) |> Enum.to_list()
+    end)
+  |> List.flatten()
+  |> Enum.take(3)
+  |> Enum.product()
+```
+
+## Section B
+
+```elixir
+
+{:ok, input} = File.read("/AOC_2026/day1/input1.txt")
+  input
+  |> String.split()
+  |> Enum.map(&String.to_integer(&1))
+  # |> Enum.map(&IO.inspect(&1, charlists: :as_charlists))
+  |> Enum.frequencies()
+  # |> IO.inspect(charlists: :as_charlists)
+  |> Enum.group_by(fn {_a, b} -> b end)
+  |> Enum.to_list()
+  |> Enum.take(3)
+  |> Enum.map(fn {_count, list} ->
+    list |> Enum.map(fn {value, _fre} -> value end) |> Enum.to_list()
+    end)
+  |> List.flatten()
+  |> Enum.take(3)
+  |> Enum.product()
+```
